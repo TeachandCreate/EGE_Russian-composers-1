@@ -1,0 +1,1858 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Famous Russian Composers — ЕГЭ English B2</title>
+    <link href="https://cdn.jsdelivr.net/npm/fontsource-cormorant-garamond@5.0.0/400.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/fontsource-cormorant-garamond@5.0.0/600.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/fontsource-cormorant-garamond@5.0.0/700.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/fontsource-open-sans@5.0.0/400.css" rel="stylesheet">
+    <style>
+        :root {
+            --cream: #fdf6ec;
+            --warm-white: #fefaf3;
+            --sage: #a8b5a0;
+            --deep-green: #5a6b4a;
+            --amber: #c8956c;
+            --dark-amber: #a07040;
+            --soft-blue: #8babc9;
+            --deep-blue: #4a6b8a;
+            --lavender: #b8a9c9;
+            --rose: #c9a0a0;
+            --gold: #d4a843;
+            --dark-text: #3a3a3a;
+            --medium-text: #5a5a5a;
+            --light-text: #8a8a8a;
+            --card-shadow: 0 8px 32px rgba(90, 107, 74, 0.12);
+            --hover-shadow: 0 12px 48px rgba(90, 107, 74, 0.18);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Open Sans', sans-serif;
+            font-size: 17px;
+            background: var(--cream);
+            color: var(--dark-text);
+            min-height: 100vh;
+            overflow-x: hidden;
+            line-height: 1.7;
+        }
+
+        h1, h2, h3, h4 {
+            font-family: 'Cormorant Garamond', serif;
+            font-weight: 700;
+        }
+
+        .watercolor-bg {
+            position: fixed;
+            top: 0; left: 0; right: 0; bottom: 0;
+            z-index: -1;
+            background:
+                radial-gradient(ellipse at 20% 20%, rgba(168, 181, 160, 0.15) 0%, transparent 50%),
+                radial-gradient(ellipse at 80% 10%, rgba(139, 171, 201, 0.12) 0%, transparent 45%),
+                radial-gradient(ellipse at 60% 80%, rgba(200, 149, 108, 0.1) 0%, transparent 50%),
+                radial-gradient(ellipse at 10% 90%, rgba(184, 169, 201, 0.1) 0%, transparent 40%),
+                var(--cream);
+        }
+
+        .page-container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        /* Header */
+        .lesson-header {
+            text-align: center;
+            padding: 50px 20px 30px;
+            position: relative;
+        }
+
+        .lesson-header::before {
+            content: '🎵';
+            font-size: 56px;
+            display: block;
+            margin-bottom: 14px;
+            animation: float 3s ease-in-out infinite;
+        }
+
+        .lesson-header h1 {
+            font-size: 3.2rem;
+            color: var(--deep-green);
+            margin-bottom: 10px;
+            letter-spacing: 1px;
+        }
+
+        .lesson-header .subtitle {
+            font-size: 1.3rem;
+            color: var(--medium-text);
+            font-weight: 400;
+        }
+
+        .level-badge {
+            display: inline-block;
+            background: linear-gradient(135deg, var(--sage), var(--deep-green));
+            color: white;
+            padding: 8px 24px;
+            border-radius: 24px;
+            font-size: 1rem;
+            font-weight: 700;
+            margin-top: 16px;
+            letter-spacing: 1.5px;
+        }
+
+        /* Progress Bar */
+        .progress-section {
+            background: white;
+            border-radius: 18px;
+            padding: 24px 32px;
+            margin: 24px 0;
+            box-shadow: var(--card-shadow);
+            border: 1px solid rgba(168, 181, 160, 0.2);
+        }
+
+        .progress-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 14px;
+        }
+
+        .progress-label {
+            font-size: 1.05rem;
+            color: var(--medium-text);
+            font-weight: 600;
+        }
+
+        .progress-bar-track {
+            height: 12px;
+            background: #e8e0d4;
+            border-radius: 12px;
+            overflow: hidden;
+        }
+
+        .progress-bar-fill {
+            height: 100%;
+            background: linear-gradient(90deg, var(--sage), var(--deep-green), var(--amber));
+            border-radius: 12px;
+            transition: width 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+            width: 0%;
+        }
+
+        .activity-nav {
+            display: flex;
+            gap: 10px;
+            margin-top: 18px;
+            flex-wrap: wrap;
+        }
+
+        .nav-dot {
+            width: 42px;
+            height: 42px;
+            border-radius: 50%;
+            border: 2.5px solid var(--sage);
+            background: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1rem;
+            font-weight: 700;
+            color: var(--sage);
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .nav-dot.active {
+            background: var(--deep-green);
+            border-color: var(--deep-green);
+            color: white;
+            transform: scale(1.15);
+        }
+
+        .nav-dot.completed {
+            background: var(--sage);
+            border-color: var(--sage);
+            color: white;
+        }
+
+        /* Activity Sections */
+        .activity-section {
+            display: none;
+            animation: fadeSlideIn 0.6s ease;
+        }
+
+        .activity-section.active {
+            display: block;
+        }
+
+        @keyframes fadeSlideIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .activity-title-bar {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            margin-bottom: 28px;
+            padding: 20px 28px;
+            background: white;
+            border-radius: 16px;
+            box-shadow: var(--card-shadow);
+            border: 1px solid rgba(168, 181, 160, 0.15);
+        }
+
+        .activity-icon {
+            font-size: 2.4rem;
+        }
+
+        .activity-title-bar h2 {
+            font-size: 1.8rem;
+            color: var(--deep-green);
+        }
+
+        .activity-title-bar .activity-num {
+            margin-left: auto;
+            background: var(--sage);
+            color: white;
+            padding: 6px 16px;
+            border-radius: 14px;
+            font-size: 0.9rem;
+            font-weight: 700;
+        }
+
+        /* Composer Cards */
+        .composers-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(440px, 1fr));
+            gap: 24px;
+            margin-bottom: 30px;
+        }
+
+        .composer-card {
+            background: white;
+            border-radius: 20px;
+            overflow: visible;
+            box-shadow: var(--card-shadow);
+            border: 1px solid rgba(168, 181, 160, 0.15);
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            cursor: pointer;
+        }
+
+        .composer-card:hover {
+            transform: translateY(-4px);
+            box-shadow: var(--hover-shadow);
+        }
+
+        .composer-img-wrap {
+            width: 100%;
+            background: linear-gradient(180deg, rgba(168,181,160,0.05) 0%, white 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            border-radius: 20px 20px 0 0;
+            min-height: 260px;
+        }
+
+        .composer-card-img {
+            width: 100%;
+            max-width: 400px;
+            height: auto;
+            object-fit: contain;
+            display: block;
+            border-radius: 8px;
+        }
+
+        .composer-card-body {
+            padding: 22px 24px;
+        }
+
+        .composer-card-body h3 {
+            font-size: 1.5rem;
+            color: var(--deep-green);
+            margin-bottom: 6px;
+        }
+
+        .composer-card-body .composer-emoji {
+            font-size: 1.3rem;
+            margin-bottom: 10px;
+        }
+
+        .composer-card-body p {
+            font-size: 1.05rem;
+            line-height: 1.75;
+            color: var(--medium-text);
+            margin-bottom: 12px;
+        }
+
+        .works-list {
+            margin-top: 12px;
+            padding: 14px 18px;
+            background: linear-gradient(135deg, rgba(168,181,160,0.06), rgba(139,171,201,0.06));
+            border-radius: 12px;
+            border: 1px solid rgba(168,181,160,0.12);
+        }
+
+        .works-list h4 {
+            font-size: 1.1rem;
+            color: var(--deep-green);
+            margin-bottom: 10px;
+        }
+
+        .works-list ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        .works-list ul li {
+            font-size: 0.98rem;
+            color: var(--medium-text);
+            padding: 6px 0 6px 28px;
+            position: relative;
+            line-height: 1.5;
+        }
+
+        .works-list ul li::before {
+            content: '♪';
+            position: absolute;
+            left: 4px;
+            color: var(--amber);
+            font-size: 1rem;
+        }
+
+        .read-more-btn {
+            display: inline-block;
+            margin-top: 12px;
+            color: var(--deep-green);
+            font-weight: 700;
+            font-size: 0.95rem;
+            cursor: pointer;
+            border: none;
+            background: none;
+            padding: 8px 16px;
+            border-radius: 8px;
+            transition: all 0.3s;
+        }
+
+        .read-more-btn:hover {
+            background: rgba(90, 107, 74, 0.08);
+            color: var(--amber);
+        }
+
+        .composer-card-expanded {
+            display: none;
+            padding: 0 24px 22px;
+        }
+
+        .composer-card-expanded.show {
+            display: block;
+            animation: fadeSlideIn 0.4s ease;
+        }
+
+        .composer-card-expanded .extra-info {
+            font-size: 0.98rem;
+            line-height: 1.7;
+            color: var(--medium-text);
+        }
+
+        /* Activity 2: Matching */
+        .matching-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 24px;
+        }
+
+        .matching-col {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .matching-col h4 {
+            font-size: 1.2rem;
+            color: var(--deep-green);
+            margin-bottom: 8px;
+            text-align: center;
+        }
+
+        .match-item {
+            padding: 16px 20px;
+            border-radius: 14px;
+            font-size: 1.02rem;
+            line-height: 1.55;
+            cursor: pointer;
+            transition: all 0.3s;
+            border: 2.5px solid transparent;
+            user-select: none;
+        }
+
+        .match-item.composer-item {
+            background: white;
+            box-shadow: 0 2px 12px rgba(0,0,0,0.06);
+            border: 2.5px solid rgba(168, 181, 160, 0.3);
+        }
+
+        .match-item.desc-item {
+            background: rgba(168, 181, 160, 0.08);
+            border: 2.5px solid rgba(168, 181, 160, 0.2);
+        }
+
+        .match-item.selected {
+            border-color: var(--deep-green);
+            background: rgba(90, 107, 74, 0.08);
+            transform: scale(1.02);
+        }
+
+        .match-item.matched {
+            border-color: var(--sage);
+            background: rgba(168, 181, 160, 0.15);
+            pointer-events: none;
+            opacity: 0.75;
+        }
+
+        .match-item.correct {
+            border-color: #6abf69;
+            background: rgba(106, 191, 105, 0.12);
+        }
+
+        .match-item.incorrect {
+            border-color: #d9534f;
+            background: rgba(217, 83, 79, 0.1);
+            animation: shake 0.4s ease;
+        }
+
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-6px); }
+            75% { transform: translateX(6px); }
+        }
+
+        /* Activity 3: Gap Fill */
+        .gap-sentence {
+            background: white;
+            border-radius: 16px;
+            padding: 22px 26px;
+            margin-bottom: 16px;
+            box-shadow: 0 2px 12px rgba(0,0,0,0.04);
+            border: 1px solid rgba(168, 181, 160, 0.15);
+            line-height: 2.4;
+            font-size: 1.08rem;
+        }
+
+        .gap-sentence .sentence-num {
+            display: inline-flex;
+            width: 32px;
+            height: 32px;
+            background: var(--sage);
+            color: white;
+            border-radius: 50%;
+            text-align: center;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.9rem;
+            font-weight: 700;
+            margin-right: 12px;
+        }
+
+        .gap-input {
+            display: inline-block;
+            border: none;
+            border-bottom: 2.5px dashed var(--sage);
+            background: rgba(168, 181, 160, 0.06);
+            padding: 4px 14px;
+            font-size: 1.08rem;
+            font-family: 'Open Sans', sans-serif;
+            width: 170px;
+            text-align: center;
+            color: var(--deep-green);
+            font-weight: 700;
+            transition: all 0.3s;
+            border-radius: 4px 4px 0 0;
+        }
+
+        .gap-input:focus {
+            outline: none;
+            border-bottom-color: var(--deep-green);
+            background: rgba(90, 107, 74, 0.06);
+        }
+
+        .gap-input.correct-input {
+            border-bottom-color: #6abf69;
+            background: rgba(106, 191, 105, 0.08);
+            color: #4a8f4a;
+        }
+
+        .gap-input.incorrect-input {
+            border-bottom-color: #d9534f;
+            background: rgba(217, 83, 79, 0.08);
+            color: #d9534f;
+        }
+
+        .word-bank {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            justify-content: center;
+            margin: 24px 0;
+            padding: 20px;
+            background: rgba(168, 181, 160, 0.08);
+            border-radius: 16px;
+        }
+
+        .word-chip {
+            padding: 10px 22px;
+            background: white;
+            border: 2.5px solid var(--sage);
+            border-radius: 24px;
+            font-size: 1rem;
+            font-weight: 700;
+            color: var(--deep-green);
+            cursor: pointer;
+            transition: all 0.3s;
+            user-select: none;
+        }
+
+        .word-chip:hover {
+            background: var(--deep-green);
+            color: white;
+            border-color: var(--deep-green);
+            transform: scale(1.05);
+        }
+
+        .word-chip.used {
+            opacity: 0.35;
+            pointer-events: none;
+            text-decoration: line-through;
+        }
+
+        /* Activity 4: True/False */
+        .tf-statement {
+            background: white;
+            border-radius: 16px;
+            padding: 24px 28px;
+            margin-bottom: 16px;
+            box-shadow: 0 2px 12px rgba(0,0,0,0.04);
+            border: 2.5px solid rgba(168, 181, 160, 0.15);
+            transition: all 0.4s;
+        }
+
+        .tf-statement .stmt-num {
+            display: inline-flex;
+            width: 32px;
+            height: 32px;
+            background: var(--soft-blue);
+            color: white;
+            border-radius: 50%;
+            text-align: center;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.9rem;
+            font-weight: 700;
+            margin-right: 12px;
+        }
+
+        .tf-statement p {
+            font-size: 1.08rem;
+            line-height: 1.7;
+            margin-bottom: 16px;
+            color: var(--dark-text);
+        }
+
+        .tf-buttons {
+            display: flex;
+            gap: 12px;
+        }
+
+        .tf-btn {
+            padding: 12px 32px;
+            border: 2.5px solid var(--sage);
+            border-radius: 12px;
+            background: white;
+            font-size: 1rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-family: 'Open Sans', sans-serif;
+            color: var(--medium-text);
+        }
+
+        .tf-btn:hover {
+            background: var(--sage);
+            color: white;
+            border-color: var(--sage);
+        }
+
+        .tf-btn.tf-true.selected { background: #6abf69; color: white; border-color: #6abf69; }
+        .tf-btn.tf-false.selected { background: #d9534f; color: white; border-color: #d9534f; }
+        .tf-btn.tf-true.correct-answer { background: #6abf69; color: white; border-color: #6abf69; }
+        .tf-btn.tf-false.correct-answer { background: #d9534f; color: white; border-color: #d9534f; }
+
+        .tf-statement.answered { pointer-events: none; opacity: 0.85; }
+        .tf-statement.answered-correct { border-color: #6abf69; }
+        .tf-statement.answered-wrong { border-color: #d9534f; }
+
+        .tf-explanation {
+            display: none;
+            margin-top: 14px;
+            padding: 14px 18px;
+            background: var(--cream);
+            border-radius: 12px;
+            font-size: 0.98rem;
+            color: var(--medium-text);
+            line-height: 1.6;
+        }
+
+        .tf-statement.answered .tf-explanation { display: block; animation: fadeSlideIn 0.3s ease; }
+
+        /* Activity 5: Quiz */
+        .quiz-question {
+            background: white;
+            border-radius: 18px;
+            padding: 28px;
+            margin-bottom: 20px;
+            box-shadow: 0 2px 12px rgba(0,0,0,0.04);
+            border: 1px solid rgba(168, 181, 160, 0.15);
+        }
+
+        .quiz-question .q-num {
+            display: inline-flex;
+            width: 34px;
+            height: 34px;
+            background: linear-gradient(135deg, var(--amber), var(--dark-amber));
+            color: white;
+            border-radius: 50%;
+            text-align: center;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.95rem;
+            font-weight: 700;
+            margin-right: 12px;
+        }
+
+        .quiz-question h4 {
+            display: inline;
+            font-size: 1.15rem;
+            color: var(--dark-text);
+            line-height: 1.6;
+        }
+
+        .quiz-options {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+            margin-top: 18px;
+        }
+
+        .quiz-option {
+            padding: 14px 22px;
+            border: 2.5px solid rgba(168, 181, 160, 0.25);
+            border-radius: 14px;
+            background: rgba(168, 181, 160, 0.04);
+            cursor: pointer;
+            transition: all 0.3s;
+            font-size: 1rem;
+            color: var(--dark-text);
+            user-select: none;
+            line-height: 1.5;
+        }
+
+        .quiz-option:hover {
+            border-color: var(--deep-green);
+            background: rgba(90, 107, 74, 0.06);
+        }
+
+        .quiz-option.selected-opt {
+            border-color: var(--deep-green);
+            background: rgba(90, 107, 74, 0.1);
+        }
+
+        .quiz-option.correct-opt {
+            border-color: #6abf69;
+            background: rgba(106, 191, 105, 0.15);
+        }
+
+        .quiz-option.wrong-opt {
+            border-color: #d9534f;
+            background: rgba(217, 83, 79, 0.1);
+        }
+
+        .quiz-option.disabled-opt { pointer-events: none; }
+
+        /* Buttons */
+        .btn-primary {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            padding: 16px 40px;
+            background: linear-gradient(135deg, var(--sage), var(--deep-green));
+            color: white;
+            border: none;
+            border-radius: 16px;
+            font-size: 1.1rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-family: 'Open Sans', sans-serif;
+            box-shadow: 0 4px 16px rgba(90, 107, 74, 0.25);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 24px rgba(90, 107, 74, 0.35);
+        }
+
+        .btn-secondary {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            padding: 16px 40px;
+            background: white;
+            color: var(--deep-green);
+            border: 2.5px solid var(--sage);
+            border-radius: 16px;
+            font-size: 1.1rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-family: 'Open Sans', sans-serif;
+        }
+
+        .btn-secondary:hover {
+            background: var(--sage);
+            color: white;
+        }
+
+        .btn-row {
+            display: flex;
+            gap: 16px;
+            justify-content: center;
+            margin-top: 34px;
+            flex-wrap: wrap;
+        }
+
+        /* Score & Results */
+        .score-display {
+            text-align: center;
+            padding: 34px;
+            margin: 20px 0;
+            background: white;
+            border-radius: 22px;
+            box-shadow: var(--card-shadow);
+            border: 2px solid rgba(168, 181, 160, 0.2);
+        }
+
+        .score-circle {
+            width: 140px;
+            height: 140px;
+            border-radius: 50%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 18px;
+            font-family: 'Cormorant Garamond', serif;
+            font-weight: 700;
+            border: 5px solid var(--sage);
+        }
+
+        .score-circle .score-num {
+            font-size: 3rem;
+            color: var(--deep-green);
+            line-height: 1;
+        }
+
+        .score-circle .score-of {
+            font-size: 0.95rem;
+            color: var(--light-text);
+        }
+
+        .score-message {
+            font-size: 1.5rem;
+            font-family: 'Cormorant Garamond', serif;
+            color: var(--deep-green);
+            margin-bottom: 10px;
+        }
+
+        .score-detail {
+            font-size: 1.05rem;
+            color: var(--medium-text);
+        }
+
+        .feedback-msg {
+            display: none;
+            text-align: center;
+            padding: 14px 24px;
+            border-radius: 14px;
+            margin-top: 16px;
+            font-weight: 700;
+            font-size: 1rem;
+            animation: fadeSlideIn 0.4s ease;
+        }
+
+        .feedback-msg.show { display: block; }
+        .feedback-msg.success { background: rgba(106, 191, 105, 0.12); color: #4a8f4a; }
+        .feedback-msg.error { background: rgba(217, 83, 79, 0.1); color: #c0392b; }
+
+        /* Intro Section */
+        .intro-card {
+            background: white;
+            border-radius: 20px;
+            padding: 32px;
+            margin-bottom: 28px;
+            box-shadow: var(--card-shadow);
+            border: 1px solid rgba(168, 181, 160, 0.15);
+        }
+
+        .intro-card h3 {
+            color: var(--deep-green);
+            font-size: 1.6rem;
+            margin-bottom: 14px;
+        }
+
+        .intro-card p {
+            font-size: 1.08rem;
+            line-height: 1.8;
+            color: var(--medium-text);
+        }
+
+        .intro-card ul {
+            list-style: none;
+            margin-top: 16px;
+        }
+
+        .intro-card ul li {
+            padding: 10px 0;
+            font-size: 1.05rem;
+            color: var(--medium-text);
+            border-bottom: 1px solid rgba(168, 181, 160, 0.12);
+        }
+
+        .intro-card ul li:last-child { border: none; }
+        .intro-card ul li span { font-weight: 700; color: var(--deep-green); }
+
+        /* Vocabulary Box */
+        .vocab-box {
+            background: linear-gradient(135deg, rgba(168, 181, 160, 0.08), rgba(139, 171, 201, 0.08));
+            border-radius: 16px;
+            padding: 24px 28px;
+            margin: 24px 0;
+            border: 1px solid rgba(168, 181, 160, 0.2);
+        }
+
+        .vocab-box h4 {
+            color: var(--deep-green);
+            font-size: 1.3rem;
+            margin-bottom: 14px;
+        }
+
+        .vocab-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+            gap: 10px;
+        }
+
+        .vocab-item {
+            font-size: 1rem;
+            padding: 8px 0;
+            color: var(--medium-text);
+        }
+
+        .vocab-item strong {
+            color: var(--deep-green);
+            font-weight: 700;
+        }
+
+        /* Responsive */
+        @media (max-width: 900px) {
+            .composers-grid { grid-template-columns: 1fr; }
+            .matching-container { grid-template-columns: 1fr; }
+        }
+
+        @media (max-width: 700px) {
+            .lesson-header h1 { font-size: 2.2rem; }
+            .quiz-options { grid-template-columns: 1fr; }
+            .vocab-grid { grid-template-columns: 1fr; }
+            .btn-row { flex-direction: column; align-items: center; }
+            .composers-grid { grid-template-columns: 1fr; }
+            .activity-title-bar { flex-wrap: wrap; }
+            .activity-title-bar .activity-num { margin-left: 0; }
+        }
+
+        /* Confetti canvas */
+        #confetti-canvas {
+            position: fixed;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            pointer-events: none;
+            z-index: 9999;
+        }
+
+        .section-divider {
+            text-align: center;
+            margin: 30px 0;
+            color: var(--sage);
+            font-size: 1.2rem;
+            letter-spacing: 8px;
+        }
+
+        .tip-box {
+            background: rgba(212, 168, 67, 0.08);
+            border-left: 4px solid var(--gold);
+            border-radius: 0 14px 14px 0;
+            padding: 16px 24px;
+            margin: 18px 0;
+            font-size: 1rem;
+            color: var(--medium-text);
+        }
+
+        .tip-box strong { color: var(--dark-amber); }
+
+        .final-screen {
+            text-align: center;
+            padding: 50px 20px;
+        }
+
+        .final-screen h2 {
+            font-size: 2.4rem;
+            color: var(--deep-green);
+            margin-bottom: 14px;
+        }
+
+        .final-screen .trophy { font-size: 5rem; margin-bottom: 20px; display: block; }
+
+        .activity-instruction {
+            background: rgba(139, 171, 201, 0.08);
+            border-radius: 14px;
+            padding: 18px 24px;
+            margin-bottom: 24px;
+            font-size: 1.05rem;
+            color: var(--medium-text);
+            border: 1px solid rgba(139, 171, 201, 0.2);
+        }
+
+        .activity-instruction strong { color: var(--deep-blue); }
+
+        .works-description {
+            font-size: 0.98rem;
+            color: var(--medium-text);
+            line-height: 1.65;
+            margin-top: 8px;
+            padding: 10px 14px;
+            background: rgba(253, 246, 236, 0.6);
+            border-radius: 8px;
+        }
+    </style>
+</head>
+<body>
+    <div class="watercolor-bg"></div>
+    <canvas id="confetti-canvas"></canvas>
+
+    <div class="page-container">
+        <!-- Header -->
+        <header class="lesson-header">
+            <h1>Famous Russian Composers</h1>
+            <p class="subtitle">Interactive Lesson — ЕГЭ English Preparation</p>
+            <span class="level-badge">LEVEL B2</span>
+        </header>
+
+        <!-- Progress -->
+        <div class="progress-section">
+            <div class="progress-header">
+                <span class="progress-label">📊 Your Progress</span>
+                <span class="progress-label" id="progress-text">0 / 5 activities completed</span>
+            </div>
+            <div class="progress-bar-track">
+                <div class="progress-bar-fill" id="progress-bar"></div>
+            </div>
+            <div class="activity-nav" id="activity-nav">
+                <div class="nav-dot active" data-activity="0">1</div>
+                <div class="nav-dot" data-activity="1">2</div>
+                <div class="nav-dot" data-activity="2">3</div>
+                <div class="nav-dot" data-activity="3">4</div>
+                <div class="nav-dot" data-activity="4">5</div>
+            </div>
+        </div>
+
+        <!-- ==================== ACTIVITY 1: Meet the Composers ==================== -->
+        <div class="activity-section active" id="activity-0">
+            <div class="activity-title-bar">
+                <span class="activity-icon"></span>
+                <h2>Read & Learn: Meet the Composers</h2>
+                <span class="activity-num">Activity 1 / 5</span>
+            </div>
+
+            <div class="intro-card">
+                <h3>🎯 Lesson Objective</h3>
+                <p>In this lesson, you will learn about six famous Russian composers, their most famous works, and their contribution to classical music. This topic is important for ЕГЭ Reading and Speaking sections.</p>
+                <ul>
+                    <li><span>Reading:</span> understand biographical texts about composers</li>
+                    <li><span>Vocabulary:</span> learn music-related terms and expressions</li>
+                    <li><span>Speaking:</span> describe composers and their most famous works</li>
+                    <li><span>Grammar:</span> practise passive voice and complex sentences</li>
+                </ul>
+            </div>
+
+            <div class="vocab-box">
+                <h4>📝 Key Vocabulary</h4>
+                <div class="vocab-grid">
+                    <div class="vocab-item"><strong>opera</strong> — a musical drama with singing</div>
+                    <div class="vocab-item"><strong>ballet</strong> — a theatrical dance performance</div>
+                    <div class="vocab-item"><strong>symphony</strong> — a long piece for full orchestra</div>
+                    <div class="vocab-item"><strong>concerto</strong> — a piece for solo instrument + orchestra</div>
+                    <div class="vocab-item"><strong>composer</strong> — a person who writes music</div>
+                    <div class="vocab-item"><strong>premiere</strong> — the first public performance</div>
+                    <div class="vocab-item"><strong>era</strong> — a particular period of history</div>
+                    <div class="vocab-item"><strong>inspired</strong> — motivated to create</div>
+                    <div class="vocab-item"><strong>audiences</strong> — groups of listeners or viewers</div>
+                    <div class="vocab-item"><strong>chamber work</strong> — music for a small group</div>
+                    <div class="vocab-item"><strong>overture</strong> — an orchestral opening piece</div>
+                    <div class="vocab-item"><strong>suite</strong> — a set of connected pieces</div>
+                </div>
+            </div>
+
+            <div class="composers-grid" id="composers-grid">
+                <!-- Cards will be generated by JS -->
+            </div>
+
+            <div class="btn-row">
+                <button class="btn-primary" onclick="goToActivity(1)">Continue to Activity 2 →</button>
+            </div>
+        </div>
+
+        <!-- ==================== ACTIVITY 2: Matching ==================== -->
+        <div class="activity-section" id="activity-1">
+            <div class="activity-title-bar">
+                <span class="activity-icon">🔗</span>
+                <h2>Match the Composer to Their Work</h2>
+                <span class="activity-num">Activity 2 / 5</span>
+            </div>
+
+            <div class="activity-instruction">
+                <strong>Instructions:</strong> Click on a composer on the left, then click on the matching work or description on the right. Match all 6 pairs correctly!
+            </div>
+
+            <div class="matching-container" id="matching-container">
+                <div class="matching-col" id="match-left">
+                    <h4>🎻 Composers</h4>
+                </div>
+                <div class="matching-col" id="match-right">
+                    <h4>🎼 Famous Works & Facts</h4>
+                </div>
+            </div>
+
+            <div class="feedback-msg" id="match-feedback"></div>
+            <div class="btn-row">
+                <button class="btn-secondary" onclick="resetMatching()">🔄 Reset</button>
+                <button class="btn-primary" id="match-check-btn" onclick="checkMatching()">✓ Check My Answers</button>
+                <button class="btn-primary" id="match-next-btn" style="display:none" onclick="goToActivity(2)">Continue →</button>
+            </div>
+        </div>
+
+        <!-- ==================== ACTIVITY 3: Gap Fill ==================== -->
+        <div class="activity-section" id="activity-2">
+            <div class="activity-title-bar">
+                <span class="activity-icon">✏️</span>
+                <h2>Fill in the Gaps</h2>
+                <span class="activity-num">Activity 3 / 5</span>
+            </div>
+
+            <div class="activity-instruction">
+                <strong>Instructions:</strong> Click a word from the word bank below, then click the gap where it belongs. Or you can type directly into the gaps. Press "Check Answers" when ready.
+            </div>
+
+            <div class="word-bank" id="word-bank"></div>
+
+            <div id="gap-sentences"></div>
+
+            <div class="feedback-msg" id="gap-feedback"></div>
+            <div class="btn-row">
+                <button class="btn-secondary" onclick="resetGaps()">🔄 Reset</button>
+                <button class="btn-primary" onclick="checkGaps()">✓ Check Answers</button>
+                <button class="btn-primary" id="gap-next-btn" style="display:none" onclick="goToActivity(3)">Continue →</button>
+            </div>
+        </div>
+
+        <!-- ==================== ACTIVITY 4: True or False ==================== -->
+        <div class="activity-section" id="activity-3">
+            <div class="activity-title-bar">
+                <span class="activity-icon">✅</span>
+                <h2>True or False?</h2>
+                <span class="activity-num">Activity 4 / 5</span>
+            </div>
+
+            <div class="activity-instruction">
+                <strong>Instructions:</strong> Read each statement carefully. Click <strong>True</strong> or <strong>False</strong> for each one. An explanation will appear after you answer.
+            </div>
+
+            <div id="tf-statements"></div>
+
+            <div class="feedback-msg" id="tf-feedback"></div>
+            <div class="btn-row">
+                <button class="btn-primary" id="tf-next-btn" style="display:none" onclick="goToActivity(4)">Continue to Final Quiz →</button>
+            </div>
+        </div>
+
+        <!-- ==================== ACTIVITY 5: Final Quiz ==================== -->
+        <div class="activity-section" id="activity-4">
+            <div class="activity-title-bar">
+                <span class="activity-icon">🏆</span>
+                <h2>Final Quiz</h2>
+                <span class="activity-num">Activity 5 / 5</span>
+            </div>
+
+            <div class="activity-instruction">
+                <strong>Instructions:</strong> Choose the best answer for each question. This is your final test — you can do it!
+            </div>
+
+            <div id="quiz-questions"></div>
+
+            <div class="btn-row">
+                <button class="btn-primary" id="quiz-submit-btn" onclick="submitQuiz()"> Submit Quiz</button>
+                <button class="btn-secondary" onclick="resetQuiz()">🔄 Try Again</button>
+            </div>
+
+            <div id="quiz-results" style="display:none;"></div>
+        </div>
+
+        <!-- ==================== FINAL SCREEN ==================== -->
+        <div class="activity-section" id="activity-final">
+            <div class="final-screen">
+                <span class="trophy">🏆</span>
+                <h2>Congratulations!</h2>
+                <p style="color: var(--medium-text); font-size: 1.2rem; margin-bottom: 24px; line-height:1.7;">You've completed the entire lesson on Famous Russian Composers!</p>
+                <div class="score-display" id="final-score-display"></div>
+                <div class="btn-row">
+                    <button class="btn-primary" onclick="restartLesson()">🔄 Restart Lesson</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // ===== DATA =====
+        const composers = [
+            {
+                name: "Mikhail Glinka",
+                emoji: "🎻",
+                text: "Mikhail Glinka (1804–1857) is widely known as the father of Russian classical music. He was the first Russian composer to gain wide recognition within his own country and is considered the founder of the Russian national school of music. Before Glinka, Russian music was largely dominated by Italian and German influences. His two operas, <em>A Life for the Tsar</em> (1836) and <em>Ruslan and Lyudmila</em> (1842), are landmarks of Russian musical history. Glinka's melodies were deeply rooted in Russian folk music, and he inspired an entire generation of composers known as \"The Mighty Handful.\"",
+                image: "https://image.qwenlm.ai/public_source/dc1095ec-54c4-4224-bada-154c827b73bb/13b854108-b4bc-4faa-9d69-ba04ee666b21.png",
+                works: [
+                    { title: "A Life for the Tsar (Ivan Susanin)", desc: "The first Russian opera with a patriotic Russian subject. It tells the story of a peasant who sacrificed his life for the Tsar." },
+                    { title: "Ruslan and Lyudmila", desc: "Based on Pushkin's poem, this opera is famous for its spectacular overture, still performed in concert halls today." },
+                    { title: "Kamarinskaya", desc: "An orchestral fantasy based on Russian folk songs — a piece that Tchaikovsky said contained the seeds of all Russian symphonic music." },
+                    { title: "Jota Aragonesa", desc: "A brilliant orchestral piece showing Glinka's talent for capturing the spirit of different cultures." }
+                ],
+                extra: "Glinka spent time in Italy and Spain, where he absorbed Western musical traditions before combining them with Russian folk melodies to create a truly national style."
+            },
+            {
+                name: "Pyotr Ilyich Tchaikovsky",
+                emoji: "🦢",
+                text: "Pyotr Ilyich Tchaikovsky (1840–1893) is arguably the most famous and beloved Russian composer of all time. His music combines Russian folk elements with Western European classical forms, creating a unique and deeply emotional style. Tchaikovsky's three ballets — <em>Swan Lake</em>, <em>The Nutcracker</em>, and <em>The Sleeping Beauty</em> — are the most performed ballets in the world. His works are instantly recognisable by their sweeping melodies and rich orchestration.",
+                image: "https://image.qwenlm.ai/public_source/dc1095ec-54c4-4224-bada-154c827b73bb/1ed6635a3-c0dd-48e1-b427-9a96d95541cc.png",
+                works: [
+                    { title: "Swan Lake (1877)", desc: "Perhaps the most famous ballet ever written. The story of Princess Odette, turned into a swan by an evil spell, has enchanted audiences for over 140 years." },
+                    { title: "The Nutcracker (1892)", desc: "Performed every Christmas season worldwide. Includes the famous 'Dance of the Sugar Plum Fairy' and 'Trepak' (Russian Dance)." },
+                    { title: "The Sleeping Beauty (1890)", desc: "A grand fairy-tale ballet featuring the iconic 'Rose Adagio' and the famous 'Waltz'." },
+                    { title: "1812 Overture", desc: "A dramatic orchestral piece commemorating Russia's victory over Napoleon, complete with cannon shots!" },
+                    { title: "Piano Concerto No. 1", desc: "One of the most popular piano concertos ever written, with its unforgettable opening theme." },
+                    { title: "Symphony No. 6 'Pathétique'", desc: "Tchaikovsky's final symphony — a deeply emotional work that moves from passionate intensity to tragic despair." },
+                    { title: "Eugene Onegin", desc: "An opera based on Pushkin's novel in verse, featuring the famous 'Letter Scene' (Tatiana's aria)." }
+                ],
+                extra: "Tchaikovsky was the first Russian composer whose music made a lasting impression internationally. He travelled across Europe and America, conducting his own works."
+            },
+            {
+                name: "Modest Mussorgsky",
+                emoji: "🖼",
+                text: "Modest Mussorgsky (1839–1881) was a revolutionary composer who belonged to the group known as \"The Mighty Handful\" (or \"The Five\") — five composers who aimed to create a uniquely Russian style of classical music. Mussorgsky's music is known for its bold, unconventional harmonies and its deep connection to Russian culture, history, and folklore. He often broke the rules of Western music theory, creating sounds that were entirely new. His masterpiece, <em>Pictures at an Exhibition</em>, is one of the most recognisable works in the classical repertoire.",
+                image: "https://image.qwenlm.ai/public_source/dc1095ec-54c4-4224-bada-154c827b73bb/18884567c-cde8-49e8-8420-cab0412d87c5.png",
+                works: [
+                    { title: "Pictures at an Exhibition (1874)", desc: "A piano suite inspired by paintings and drawings by Viktor Hartmann. Later orchestrated by Ravel, it includes the famous 'Promenade' and 'The Great Gate of Kiev'." },
+                    { title: "Night on Bald Mountain", desc: "A thrilling symphonic poem depicting a witches' Sabbath. It gained new fame when featured in Disney's 'Fantasia' (1940)." },
+                    { title: "Boris Godunov", desc: "An opera about the Russian Tsar Boris Godunov, based on Pushkin's play. It is considered one of the greatest Russian operas ever written." },
+                    { title: "Songs and Dances of Death", desc: "A haunting song cycle where Death appears in various guises — a deeply original and dark work." }
+                ],
+                extra: "Mussorgsky struggled with alcoholism and poverty throughout his life. Many of his works were completed or edited by his friend Rimsky-Korsakov after his death."
+            },
+            {
+                name: "Sergei Rachmaninoff",
+                emoji: "🎹",
+                text: "Sergei Rachmaninoff (1873–1943) was one of the greatest pianists of all time and a composer whose music is loved for its sweeping melodies and deep emotional intensity. Born into an aristocratic family, he studied at the Moscow Conservatory. After the Russian Revolution of 1917, he left Russia and spent the rest of his life touring as a concert pianist, mainly in the United States. His piano concertos are among the most difficult and beautiful pieces in the entire piano repertoire.",
+                image: "https://image.qwenlm.ai/public_source/dc1095ec-54c4-4224-bada-154c827b73bb/158f1f54e-35bf-4a01-82bb-c02153d0a2bd.png",
+                works: [
+                    { title: "Piano Concerto No. 2 (1901)", desc: "One of the most beloved piano concertos ever written. Its opening chords are among the most recognisable in classical music. Featured in the film 'Brief Encounter'." },
+                    { title: "Piano Concerto No. 3 (1909)", desc: "Considered one of the most technically demanding piano concertos in existence. A true test of a pianist's skill and endurance." },
+                    { title: "Rhapsody on a Theme of Paganini (1934)", desc: "A set of 24 variations on a theme by Paganini. The 18th variation is one of the most famous and beautiful melodies ever written." },
+                    { title: "Symphony No. 2 (1907)", desc: "A richly romantic symphony with sweeping melodies. The third movement features a gorgeous clarinet solo." },
+                    { title: "Prelude in C-sharp Minor", desc: "One of his most famous piano pieces — powerful and dramatic, it became so popular that audiences demanded he play it at every concert!" },
+                    { title: "Vocalise", desc: "A wordless song for voice and piano (or orchestra), full of longing and beauty." }
+                ],
+                extra: "Rachmaninoff had exceptionally large hands — he could span a twelfth (12 white keys) on the piano! This influenced the wide chords in his compositions."
+            },
+            {
+                name: "Igor Stravinsky",
+                emoji: "🔥",
+                text: "Igor Stravinsky (1882–1971) was one of the most important and influential composers of the 20th century. He constantly reinvented his style throughout his long career, moving from Russian nationalism to neoclassicism and eventually to serialism. His ballet <em>The Rite of Spring</em> caused a scandal at its premiere in Paris in 1913 — the audience literally erupted into fights! The work's primitive rhythms and dissonant harmonies were unlike anything the world had ever heard. Stravinsky changed the course of musical history forever.",
+                image: "https://image.qwenlm.ai/public_source/dc1095ec-54c4-4224-bada-154c827b73bb/104548352-9828-4b80-9870-a727e4631b92.png",
+                works: [
+                    { title: "The Rite of Spring (1913)", desc: "A revolutionary ballet about pagan Russia and a sacrificial dance. Its premiere caused a riot in Paris. Today it is considered a masterpiece of modern music." },
+                    { title: "The Firebird (1910)", desc: "Stravinsky's first major success — a magical ballet based on Russian fairy tales, featuring lush orchestration and exotic melodies." },
+                    { title: "Petrushka (1911)", desc: "A ballet about a tragic puppet who falls in love. Famous for its use of two different keys simultaneously (bitonality)." },
+                    { title: "The Soldier's Tale (1918)", desc: "A theatrical work mixing music, dance, and narration — written during World War I with a small ensemble of just seven instruments." },
+                    { title: "Symphony of Psalms (1930)", desc: "A choral symphony setting Latin psalms — a deeply spiritual work written during Stravinsky's neoclassical period." }
+                ],
+                extra: "Stravinsky lived in Russia, then Switzerland, France, and finally the United States. His ability to adapt and reinvent himself kept his music fresh for over 60 years."
+            },
+            {
+                name: "Dmitri Shostakovich",
+                emoji: "🎵",
+                text: "Dmitri Shostakovich (1906–1975) lived through some of the most difficult periods in Russian history — the Russian Revolution, Stalin's regime, World War II, and the Cold War. His music often carried hidden messages of protest and despair, disguised behind official Soviet-approved titles. Shostakovich was denounced by Stalin twice, and lived in constant fear of arrest. Despite this, he produced an enormous body of work that is both powerful and deeply personal. His symphonies are among the most important of the 20th century.",
+                image: "https://image.qwenlm.ai/public_source/dc1095ec-54c4-4224-bada-154c827b73bb/1a43059b3-2c0a-47e4-a496-423a60a24b4f.png",
+                works: [
+                    { title: "Symphony No. 5 (1937)", desc: "Subtitled 'A Soviet Artist's Response to Just Criticism' — written after Stalin criticised his previous work. It is both triumphant and deeply tragic." },
+                    { title: "Symphony No. 7 'Leningrad' (1941)", desc: "Written during the siege of Leningrad in World War II. It was performed in the besieged city, boosting the morale of its starving citizens." },
+                    { title: "Symphony No. 10 (1953)", desc: "Written after Stalin's death, this symphony is often seen as a musical portrait of the dictator and a cry of liberation." },
+                    { title: "String Quartet No. 8 (1960)", desc: "A deeply personal work dedicated 'to the victims of fascism and war.' It uses the composer's musical initials D–S–C–H as a recurring motif." },
+                    { title: "Waltz No. 2 (from Jazz Suite)", desc: "One of Shostakovich's most popular and accessible pieces — a beautiful, nostalgic waltz featured in many films." },
+                    { title: "Piano Trio No. 2 (1944)", desc: "A haunting chamber work written in memory of friends lost during the war, incorporating Jewish folk melodies as a protest against antisemitism." }
+                ],
+                extra: "Shostakovich's music often uses the musical motif D–S–C–H (D, E-flat, C, B in German notation), which spells his own name. This appears in many of his works as a personal signature."
+            }
+        ];
+
+        const matchingPairs = [
+            { composer: "Mikhail Glinka", work: "Father of Russian classical music; first Russian operas" },
+            { composer: "Pyotr Ilyich Tchaikovsky", work: "Swan Lake, The Nutcracker, The Sleeping Beauty" },
+            { composer: "Modest Mussorgsky", work: "Pictures at an Exhibition — inspired by paintings" },
+            { composer: "Sergei Rachmaninoff", work: "Brilliant pianist known for piano concertos" },
+            { composer: "Igor Stravinsky", work: "The Rite of Spring — shocked audiences" },
+            { composer: "Dmitri Shostakovich", work: "Powerful symphonies expressing pain and fear" }
+        ];
+
+        const gapData = [
+            { sentence: "Glinka is considered the __________ of Russian classical music.", answer: "father", hint: "(parent, originator)" },
+            { sentence: "Tchaikovsky's __________ are performed all over the world every Christmas season.", answer: "ballets", hint: "(dance performances)" },
+            { sentence: "Mussorgsky's \"Pictures at an Exhibition\" was __________ by real paintings.", answer: "inspired", hint: "(motivated creatively)" },
+            { sentence: "Rachmaninoff was not only a composer but also a brilliant __________.", answer: "pianist", hint: "(someone who plays the piano)" },
+            { sentence: "Stravinsky's \"The Rite of Spring\" __________ audiences with its modern sound.", answer: "shocked", hint: "(surprised greatly)" },
+            { sentence: "Shostakovich lived during the Soviet __________ and expressed deep emotions in his music.", answer: "era", hint: "(time period)" }
+        ];
+
+        const tfData = [
+            { statement: "Mikhail Glinka is known as the father of Russian classical music.", answer: true, explanation: "Yes! Glinka is widely recognised as the founder of Russian classical music." },
+            { statement: "Tchaikovsky wrote only one famous ballet.", answer: false, explanation: "No — he wrote three world-famous ballets: Swan Lake, The Nutcracker, and The Sleeping Beauty." },
+            { statement: "Mussorgsky's 'Pictures at an Exhibition' was inspired by paintings.", answer: true, explanation: "Correct! The suite was inspired by Viktor Hartmann's paintings and drawings." },
+            { statement: "Rachmaninoff was primarily a violinist, not a pianist.", answer: false, explanation: "Rachmaninoff was a brilliant pianist, not a violinist. He wrote famous piano concertos." },
+            { statement: "Stravinsky's 'The Rite of Spring' was very traditional and calm.", answer: false, explanation: "The opposite — it shocked audiences with its revolutionary, modern sound. The premiere even caused a riot!" },
+            { statement: "Shostakovich's music often expressed pain and fear from the Soviet era.", answer: true, explanation: "Yes, Shostakovich lived under the Soviet regime and his music reflects those difficult times." },
+            { statement: "All six composers lived in the same time period.", answer: false, explanation: "They lived across different periods — from early 19th century (Glinka, b.1804) to mid-20th century (Shostakovich, d.1975)." },
+            { statement: "Tchaikovsky's 'The Nutcracker' is one of the most famous ballets in the world.", answer: true, explanation: "Absolutely! It is performed every holiday season around the globe." },
+            { statement: "Mussorgsky was part of a group called 'The Mighty Handful.'", answer: true, explanation: "Yes! 'The Mighty Handful' (or 'The Five') was a group of five Russian composers who aimed to create a national Russian style of music." },
+            { statement: "Rachmaninoff left Russia after the Revolution of 1917.", answer: true, explanation: "Correct! After the Bolshevik Revolution, Rachmaninoff emigrated and spent most of his remaining life in the USA." }
+        ];
+
+        const quizData = [
+            {
+                question: "Which composer is considered the \"father of Russian classical music\"?",
+                options: ["Tchaikovsky", "Glinka", "Stravinsky", "Mussorgsky"],
+                correct: 1
+            },
+            {
+                question: "What are Tchaikovsky's three most famous ballets?",
+                options: [
+                    "The Nutcracker, Swan Lake, The Sleeping Beauty",
+                    "The Rite of Spring, Swan Lake, Giselle",
+                    "Pictures at an Exhibition, The Nutcracker, Swan Lake",
+                    "Swan Lake, Sleeping Beauty, Romeo and Juliet"
+                ],
+                correct: 0
+            },
+            {
+                question: "Mussorgsky's \"Pictures at an Exhibition\" was inspired by...",
+                options: ["Nature", "Paintings", "Poetry", "Religion"],
+                correct: 1
+            },
+            {
+                question: "Rachmaninoff was famous for being both a composer and a...",
+                options: ["Violinist", "Conductor", "Pianist", "Singer"],
+                correct: 2
+            },
+            {
+                question: "Which work by Stravinsky shocked audiences with its modern sound?",
+                options: ["Swan Lake", "The Nutcracker", "Pictures at an Exhibition", "The Rite of Spring"],
+                correct: 3
+            },
+            {
+                question: "Shostakovich lived during which historical period?",
+                options: ["The Renaissance", "The Soviet era", "The Cold War only", "The Imperial era only"],
+                correct: 1
+            },
+            {
+                question: "Which word best describes Rachmaninoff's music?",
+                options: ["Minimalist", "Electronic", "Emotional", "Comedic"],
+                correct: 2
+            },
+            {
+                question: "What type of work is \"Swan Lake\"?",
+                options: ["An opera", "A symphony", "A concerto", "A ballet"],
+                correct: 3
+            },
+            {
+                question: "Which Tchaikovsky piece features cannon shots to commemorate Russia's victory over Napoleon?",
+                options: ["1812 Overture", "Piano Concerto No. 1", "Swan Lake", "Symphony No. 6"],
+                correct: 0
+            },
+            {
+                question: "What was the name of the group that Mussorgsky belonged to?",
+                options: ["The Russian Five", "The Mighty Handful", "The Moscow School", "The Imperial Composers"],
+                correct: 1
+            }
+        ];
+
+        // ===== STATE =====
+        let currentActivity = 0;
+        let completedActivities = new Set();
+        let matchSelected = null;
+        matchPairs = {};
+        let matchCount = 0;
+        let tfCorrect = 0;
+        let tfAnswered = 0;
+        let quizAnswers = {};
+        let selectedWord = null;
+        let selectedWordChip = null;
+
+        // ===== INIT =====
+        function init() {
+            renderComposerCards();
+            renderMatching();
+            renderGapFill();
+            renderTrueFalse();
+            renderQuiz();
+            setupNav();
+        }
+
+        // ===== ACTIVITY 1: Composer Cards =====
+        function renderComposerCards() {
+            const grid = document.getElementById('composers-grid');
+            grid.innerHTML = composers.map((c, i) => `
+                <div class="composer-card" id="card-${i}" onclick="toggleCard(${i})">
+                    <div class="composer-img-wrap">
+                        <img class="composer-card-img" src="${c.image}" alt="${c.name}" loading="lazy">
+                    </div>
+                    <div class="composer-card-body">
+                        <div class="composer-emoji">${c.emoji}</div>
+                        <h3>${c.name}</h3>
+                        <p>${c.text}</p>
+                        <div class="works-list">
+                            <h4>🎼 Famous Works</h4>
+                            <ul>
+                                ${c.works.slice(0, 3).map(w => `<li><strong>${w.title}</strong> — ${w.desc}</li>`).join('')}
+                            </ul>
+                        </div>
+                        <button class="read-more-btn" id="read-btn-${i}" onclick="event.stopPropagation(); toggleCard(${i})">▼ Show More Works & Facts</button>
+                    </div>
+                    <div class="composer-card-expanded" id="expanded-${i}">
+                        <div class="works-list">
+                            <ul>
+                                ${c.works.slice(3).map(w => `<li><strong>${w.title}</strong> — ${w.desc}</li>`).join('')}
+                            </ul>
+                        </div>
+                        <div class="extra-info" style="margin-top:14px;">
+                            <strong>💡 Interesting fact:</strong> ${c.extra}
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function toggleCard(idx) {
+            const exp = document.getElementById(`expanded-${idx}`);
+            const btn = document.getElementById(`read-btn-${idx}`);
+            if (exp.classList.contains('show')) {
+                exp.classList.remove('show');
+                btn.textContent = '▼ Show More Works & Facts';
+            } else {
+                exp.classList.add('show');
+                btn.textContent = '▲ Hide Additional Info';
+            }
+        }
+
+        // ===== ACTIVITY 2: Matching =====
+        function renderMatching() {
+            const leftCol = document.getElementById('match-left');
+            const rightCol = document.getElementById('match-right');
+
+            const shuffledWorks = [...matchingPairs].sort(() => Math.random() - 0.5);
+
+            leftCol.innerHTML = '<h4>🎻 Composers</h4>' +
+                matchingPairs.map((p, i) => {
+                    const comp = composers.find(c => c.name === p.composer);
+                    return `
+                        <div class="match-item composer-item" data-composer="${p.composer}" onclick="selectMatch(this, 'composer')">
+                            ${comp ? comp.emoji : ''} ${p.composer}
+                        </div>
+                    `;
+                }).join('');
+
+            rightCol.innerHTML = '<h4>🎼 Famous Works & Facts</h4>' +
+                shuffledWorks.map((p, i) => `
+                    <div class="match-item desc-item" data-work="${p.composer}" onclick="selectMatch(this, 'work')">
+                        ${p.work}
+                    </div>
+                `).join('');
+
+            matchPairs = {};
+            matchCount = 0;
+            matchSelected = null;
+        }
+
+        function selectMatch(el, type) {
+            if (el.classList.contains('matched')) return;
+
+            if (type === 'composer') {
+                document.querySelectorAll('.composer-item').forEach(e => e.classList.remove('selected'));
+                el.classList.add('selected');
+                matchSelected = { type: 'composer', el: el, value: el.dataset.composer };
+            } else if (type === 'work') {
+                if (!matchSelected || matchSelected.type !== 'composer') {
+                    document.querySelectorAll('.desc-item').forEach(e => e.classList.remove('selected'));
+                    el.classList.add('selected');
+                    matchSelected = { type: 'work', el: el, value: el.dataset.work };
+                    return;
+                }
+                const composerEl = matchSelected.el;
+                const workEl = el;
+
+                if (matchSelected.value === el.dataset.work) {
+                    composerEl.classList.add('matched');
+                    workEl.classList.add('matched', 'correct');
+                    matchCount++;
+                    showFeedback('match-feedback', `✓ Correct! ${matchSelected.value} matches!`, 'success');
+                } else {
+                    composerEl.classList.add('incorrect');
+                    workEl.classList.add('incorrect');
+                    setTimeout(() => {
+                        composerEl.classList.remove('incorrect', 'selected');
+                        workEl.classList.remove('incorrect', 'selected');
+                    }, 600);
+                    showFeedback('match-feedback', '✗ Not quite right — try again!', 'error');
+                }
+                matchSelected = null;
+
+                if (matchCount === matchingPairs.length) {
+                    completeActivity(1);
+                    document.getElementById('match-check-btn').style.display = 'none';
+                    document.getElementById('match-next-btn').style.display = 'inline-flex';
+                }
+            }
+        }
+
+        function resetMatching() {
+            renderMatching();
+            document.getElementById('match-feedback').className = 'feedback-msg';
+            document.getElementById('match-check-btn').style.display = 'inline-flex';
+            document.getElementById('match-next-btn').style.display = 'none';
+        }
+
+        function checkMatching() {
+            showFeedback('match-feedback', 'Select a composer, then click the matching work!', 'success');
+        }
+
+        // ===== ACTIVITY 3: Gap Fill =====
+        function renderGapFill() {
+            const bank = document.getElementById('word-bank');
+            const sentences = document.getElementById('gap-sentences');
+
+            const allWords = gapData.map(g => g.answer);
+            const shuffledWords = [...allWords].sort(() => Math.random() - 0.5);
+
+            bank.innerHTML = shuffledWords.map(w =>
+                `<span class="word-chip" data-word="${w}" onclick="selectWordChip(this)">${w}</span>`
+            ).join('');
+
+            sentences.innerHTML = gapData.map((g, i) => {
+                const parts = g.sentence.split('__________');
+                return `
+                    <div class="gap-sentence">
+                        <span class="sentence-num">${i + 1}</span>
+                        ${parts[0]}
+                        <input class="gap-input" id="gap-${i}" data-answer="${g.answer}"
+                               placeholder="..." data-hint="${g.hint}"
+                               onfocus="showHint(${i})" onblur="hideHint(${i})">
+                        ${parts[1]}
+                        <span class="gap-hint" id="hint-${i}" style="display:none; font-size:0.9rem; color:var(--light-text); margin-left:6px;">${g.hint}</span>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function selectWordChip(chip) {
+            if (chip.classList.contains('used')) return;
+            document.querySelectorAll('.word-chip').forEach(c => c.classList.remove('selected'));
+            chip.classList.add('selected');
+            selectedWord = chip.dataset.word;
+            selectedWordChip = chip;
+        }
+
+        document.addEventListener('click', function(e) {
+            if (e.target.classList.contains('gap-input') && selectedWord) {
+                e.target.value = selectedWord;
+                if (selectedWordChip) selectedWordChip.classList.add('used');
+                selectedWord = null;
+                selectedWordChip = null;
+                document.querySelectorAll('.word-chip').forEach(c => c.classList.remove('selected'));
+            }
+        });
+
+        function showHint(idx) {
+            document.getElementById(`hint-${idx}`).style.display = 'inline';
+        }
+
+        function hideHint(idx) {
+            document.getElementById(`hint-${idx}`).style.display = 'none';
+        }
+
+        function checkGaps() {
+            let correct = 0;
+            gapData.forEach((g, i) => {
+                const input = document.getElementById(`gap-${i}`);
+                const userAnswer = input.value.trim().toLowerCase();
+                const correctAnswer = g.answer.toLowerCase();
+
+                input.classList.remove('correct-input', 'incorrect-input');
+                if (userAnswer === correctAnswer) {
+                    input.classList.add('correct-input');
+                    correct++;
+                } else if (userAnswer !== '') {
+                    input.classList.add('incorrect-input');
+                }
+            });
+
+            if (correct === gapData.length) {
+                completeActivity(2);
+                showFeedback('gap-feedback', `🎉 Perfect! All ${correct}/${gapData.length} correct!`, 'success');
+                document.getElementById('gap-next-btn').style.display = 'inline-flex';
+            } else {
+                showFeedback('gap-feedback', `You got ${correct}/${gapData.length} correct. Keep trying!`, correct > 0 ? 'success' : 'error');
+            }
+        }
+
+        function resetGaps() {
+            gapData.forEach((g, i) => {
+                const input = document.getElementById(`gap-${i}`);
+                input.value = '';
+                input.classList.remove('correct-input', 'incorrect-input');
+            });
+            document.querySelectorAll('.word-chip').forEach(c => c.classList.remove('used', 'selected'));
+            selectedWord = null;
+            selectedWordChip = null;
+            document.getElementById('gap-feedback').className = 'feedback-msg';
+            document.getElementById('gap-next-btn').style.display = 'none';
+        }
+
+        // ===== ACTIVITY 4: True or False =====
+        function renderTrueFalse() {
+            const container = document.getElementById('tf-statements');
+            container.innerHTML = tfData.map((item, i) => `
+                <div class="tf-statement" id="tf-${i}">
+                    <p><span class="stmt-num">${i + 1}</span> ${item.statement}</p>
+                    <div class="tf-buttons">
+                        <button class="tf-btn tf-true" onclick="answerTF(${i}, true)">✓ True</button>
+                        <button class="tf-btn tf-false" onclick="answerTF(${i}, false)">✗ False</button>
+                    </div>
+                    <div class="tf-explanation">${item.answer ? '✅' : '❌'} ${item.explanation}</div>
+                </div>
+            `).join('');
+        }
+
+        function answerTF(idx, userAnswer) {
+            const stmt = document.getElementById(`tf-${idx}`);
+            if (stmt.classList.contains('answered')) return;
+
+            const correct = tfData[idx].answer === userAnswer;
+            tfAnswered++;
+
+            stmt.classList.add('answered');
+            if (correct) {
+                stmt.classList.add('answered-correct');
+                tfCorrect++;
+                if (userAnswer) {
+                    stmt.querySelector('.tf-true').classList.add('correct-answer');
+                } else {
+                    stmt.querySelector('.tf-false').classList.add('correct-answer');
+                }
+            } else {
+                stmt.classList.add('answered-wrong');
+                if (userAnswer) {
+                    stmt.querySelector('.tf-true').classList.add('selected');
+                } else {
+                    stmt.querySelector('.tf-false').classList.add('selected');
+                }
+                if (tfData[idx].answer) {
+                    stmt.querySelector('.tf-true').classList.add('correct-answer');
+                } else {
+                    stmt.querySelector('.tf-false').classList.add('correct-answer');
+                }
+            }
+
+            if (tfAnswered === tfData.length) {
+                completeActivity(3);
+                const pct = Math.round((tfCorrect / tfData.length) * 100);
+                showFeedback('tf-feedback', `You scored ${tfCorrect}/${tfData.length} (${pct}%)`, pct >= 70 ? 'success' : 'error');
+                document.getElementById('tf-next-btn').style.display = 'inline-flex';
+            }
+        }
+
+        // ===== ACTIVITY 5: Quiz =====
+        function renderQuiz() {
+            const container = document.getElementById('quiz-questions');
+            container.innerHTML = quizData.map((q, i) => `
+                <div class="quiz-question" id="quiz-q-${i}">
+                    <span class="q-num">${i + 1}</span>
+                    <h4>${q.question}</h4>
+                    <div class="quiz-options">
+                        ${q.options.map((opt, j) => `
+                            <div class="quiz-option" data-q="${i}" data-opt="${j}" onclick="selectQuizOption(${i}, ${j})">${opt}</div>
+                        `).join('')}
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function selectQuizOption(qIdx, optIdx) {
+            quizAnswers[qIdx] = optIdx;
+            document.querySelectorAll(`.quiz-option[data-q="${qIdx}"]`).forEach(o => {
+                o.classList.remove('selected-opt');
+            });
+            document.querySelector(`.quiz-option[data-q="${qIdx}"][data-opt="${optIdx}"]`).classList.add('selected-opt');
+        }
+
+        function submitQuiz() {
+            if (Object.keys(quizAnswers).length < quizData.length) {
+                const fb = document.createElement('div');
+                fb.className = 'feedback-msg show error';
+                fb.textContent = '⚠️ Please answer all questions before submitting!';
+                const existing = document.querySelector('#quiz-questions ~ .feedback-msg');
+                if (existing) existing.remove();
+                document.querySelector('#quiz-questions').after(fb);
+                return;
+            }
+
+            let correct = 0;
+            quizData.forEach((q, i) => {
+                const options = document.querySelectorAll(`.quiz-option[data-q="${i}"]`);
+                options.forEach(o => {
+                    o.classList.add('disabled-opt');
+                    const optIdx = parseInt(o.dataset.opt);
+                    if (optIdx === q.correct) {
+                        o.classList.add('correct-opt');
+                    }
+                    if (quizAnswers[i] === optIdx && optIdx !== q.correct) {
+                        o.classList.add('wrong-opt');
+                    }
+                });
+                if (quizAnswers[i] === q.correct) correct++;
+            });
+
+            completeActivity(4);
+            const pct = Math.round((correct / quizData.length) * 100);
+
+            const results = document.getElementById('quiz-results');
+            results.style.display = 'block';
+            results.innerHTML = `
+                <div class="score-display">
+                    <div class="score-circle" style="border-color: ${pct >= 80 ? '#6abf69' : pct >= 50 ? '#d4a843' : '#d9534f'}">
+                        <span class="score-num">${correct}</span>
+                        <span class="score-of">/ ${quizData.length}</span>
+                    </div>
+                    <div class="score-message">${pct >= 80 ? '🌟 Excellent!' : pct >= 50 ? ' Good effort!' : '💪 Keep studying!'}</div>
+                    <div class="score-detail">You scored ${pct}% on the final quiz</div>
+                </div>
+                <div class="btn-row">
+                    <button class="btn-primary" onclick="showFinalScreen()">📊 See Total Results</button>
+                </div>
+            `;
+
+            document.getElementById('quiz-submit-btn').style.display = 'none';
+            results.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        }
+
+        function resetQuiz() {
+            quizAnswers = {};
+            renderQuiz();
+            document.getElementById('quiz-results').style.display = 'none';
+            document.getElementById('quiz-submit-btn').style.display = 'inline-flex';
+            const fb = document.querySelector('#quiz-questions ~ .feedback-msg');
+            if (fb) fb.remove();
+        }
+
+        // ===== NAVIGATION =====
+        function setupNav() {
+            document.querySelectorAll('.nav-dot').forEach(dot => {
+                dot.addEventListener('click', function() {
+                    const idx = parseInt(this.dataset.activity);
+                    goToActivity(idx);
+                });
+            });
+        }
+
+        function goToActivity(idx) {
+            document.querySelectorAll('.activity-section').forEach(s => s.classList.remove('active'));
+            const target = document.getElementById(`activity-${idx}`);
+            if (target) {
+                target.classList.add('active');
+                currentActivity = idx;
+            }
+            updateNav();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function updateNav() {
+            document.querySelectorAll('.nav-dot').forEach((dot, i) => {
+                dot.classList.remove('active', 'completed');
+                if (i === currentActivity) dot.classList.add('active');
+                else if (completedActivities.has(i)) dot.classList.add('completed');
+            });
+            updateProgress();
+        }
+
+        function updateProgress() {
+            const pct = (completedActivities.size / 5) * 100;
+            document.getElementById('progress-bar').style.width = pct + '%';
+            document.getElementById('progress-text').textContent = `${completedActivities.size} / 5 activities completed`;
+        }
+
+        function completeActivity(idx) {
+            completedActivities.add(idx);
+            updateNav();
+
+            if (completedActivities.size === 5) {
+                setTimeout(() => showFinalScreen(), 1000);
+            }
+        }
+
+        function showFinalScreen() {
+            document.querySelectorAll('.activity-section').forEach(s => s.classList.remove('active'));
+            document.getElementById('activity-final').classList.add('active');
+
+            const quizCorrect = Object.keys(quizAnswers).filter(k => quizAnswers[k] === quizData[k].correct).length;
+            const finalDisplay = document.getElementById('final-score-display');
+            const totalPct = quizData.length > 0 ? Math.round((quizCorrect / quizData.length) * 100) : 0;
+
+            finalDisplay.innerHTML = `
+                <div class="score-circle" style="border-color: ${totalPct >= 80 ? '#6abf69' : totalPct >= 50 ? '#d4a843' : '#d9534f'}">
+                    <span class="score-num">${totalPct}%</span>
+                    <span class="score-of">quiz score</span>
+                </div>
+                <div class="score-message">${totalPct >= 80 ? ' Outstanding performance!' : totalPct >= 60 ? '👍 Well done! Keep practising!' : '💪 Good start! Review the material and try again.'}</div>
+                <div class="score-detail">You completed all 5 activities successfully!</div>
+                <div style="margin-top:18px; display:flex; gap:14px; justify-content:center; flex-wrap:wrap;">
+                    <span style="padding:8px 16px; background:rgba(106,191,105,0.12); border-radius:12px; font-size:0.95rem; color:#4a8f4a;">✓ Reading & Vocabulary</span>
+                    <span style="padding:8px 16px; background:rgba(106,191,105,0.12); border-radius:12px; font-size:0.95rem; color:#4a8f4a;">✓ Matching</span>
+                    <span style="padding:8px 16px; background:rgba(106,191,105,0.12); border-radius:12px; font-size:0.95rem; color:#4a8f4a;">✓ Gap Fill</span>
+                    <span style="padding:8px 16px; background:rgba(106,191,105,0.12); border-radius:12px; font-size:0.95rem; color:#4a8f4a;">✓ True/False</span>
+                    <span style="padding:8px 16px; background:rgba(106,191,105,0.12); border-radius:12px; font-size:0.95rem; color:#4a8f4a;">✓ Final Quiz</span>
+                </div>
+            `;
+
+            if (totalPct >= 70) launchConfetti();
+            currentActivity = 99;
+            updateNav();
+        }
+
+        function restartLesson() {
+            completedActivities.clear();
+            tfCorrect = 0;
+            tfAnswered = 0;
+            quizAnswers = {};
+            matchCount = 0;
+            matchSelected = null;
+            matchPairs = {};
+            selectedWord = null;
+            selectedWordChip = null;
+
+            renderComposerCards();
+            renderMatching();
+            renderGapFill();
+            renderTrueFalse();
+            renderQuiz();
+
+            document.getElementById('match-check-btn').style.display = 'inline-flex';
+            document.getElementById('match-next-btn').style.display = 'none';
+            document.getElementById('gap-next-btn').style.display = 'none';
+            document.getElementById('tf-next-btn').style.display = 'none';
+            document.getElementById('quiz-submit-btn').style.display = 'inline-flex';
+            document.getElementById('quiz-results').style.display = 'none';
+
+            document.querySelectorAll('.feedback-msg').forEach(f => f.className = 'feedback-msg');
+
+            goToActivity(0);
+        }
+
+        // ===== HELPERS =====
+        function showFeedback(id, msg, type) {
+            const el = document.getElementById(id);
+            if (el) {
+                el.textContent = msg;
+                el.className = `feedback-msg show ${type}`;
+            }
+        }
+
+        // ===== CONFETTI =====
+        function launchConfetti() {
+            const canvas = document.getElementById('confetti-canvas');
+            const ctx = canvas.getContext('2d');
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+
+            const confettiPieces = [];
+            const colors = ['#a8b5a0', '#c8956c', '#8babc9', '#b8a9c9', '#d4a843', '#c9a0a0', '#6abf69'];
+
+            for (let i = 0; i < 150; i++) {
+                confettiPieces.push({
+                    x: Math.random() * canvas.width,
+                    y: Math.random() * canvas.height - canvas.height,
+                    w: Math.random() * 10 + 5,
+                    h: Math.random() * 6 + 3,
+                    color: colors[Math.floor(Math.random() * colors.length)],
+                    speed: Math.random() * 3 + 1,
+                    angle: Math.random() * Math.PI * 2,
+                    spin: (Math.random() - 0.5) * 0.1,
+                    drift: (Math.random() - 0.5) * 0.5
+                });
+            }
+
+            let frames = 0;
+            function animateConfetti() {
+                ctx.clearRect(0, 0, canvas.width, canvas.height);
+                confettiPieces.forEach(p => {
+                    p.y += p.speed;
+                    p.x += p.drift;
+                    p.angle += p.spin;
+
+                    ctx.save();
+                    ctx.translate(p.x, p.y);
+                    ctx.rotate(p.angle);
+                    ctx.fillStyle = p.color;
+                    ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
+                    ctx.restore();
+                });
+
+                frames++;
+                if (frames < 300) {
+                    requestAnimationFrame(animateConfetti);
+                } else {
+                    ctx.clearRect(0, 0, canvas.width, canvas.height);
+                }
+            }
+            animateConfetti();
+        }
+
+        // ===== START =====
+        init();
+    </script>
+</body>
+</html>
+
